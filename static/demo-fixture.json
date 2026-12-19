@@ -1,0 +1,2082 @@
+{
+ "mode": {
+  "mode": "replay",
+  "banner": "Replay mode \u2014 answers come from real Crustdata data recorded earlier, no live API calls"
+ },
+ "overview": {
+  "credits_balance": 51200,
+  "credits_spent_today": 5.05,
+  "agents": [
+   {
+    "agent_id": "prospector",
+    "display_name": "Prospector",
+    "purpose": "Finds CNC shops and their owners",
+    "runs": 1,
+    "queries": 2,
+    "credits": 2.3,
+    "leads": 18,
+    "emails": 0,
+    "replies": 0,
+    "meetings": 0,
+    "cost_per_meeting": null
+   },
+   {
+    "agent_id": "writer",
+    "display_name": "Email writer",
+    "purpose": "Gets emails and sends the first message",
+    "runs": 1,
+    "queries": 1,
+    "credits": 2.0,
+    "leads": 2,
+    "emails": 2,
+    "replies": 1,
+    "meetings": 1,
+    "cost_per_meeting": 2.0
+   },
+   {
+    "agent_id": "buyer-research",
+    "display_name": "Buyer research",
+    "purpose": "Looks for companies hiring machinists",
+    "runs": 1,
+    "queries": 2,
+    "credits": 0.75,
+    "leads": 25,
+    "emails": 0,
+    "replies": 0,
+    "meetings": 0,
+    "cost_per_meeting": null
+   }
+  ],
+  "totals": {}
+ },
+ "queries": [
+  {
+   "query_id": "q_a1b2c3d4e5",
+   "agent_id": "prospector",
+   "run_id": "run_prospector_1",
+   "step": "find CNC shops UK",
+   "endpoint": "company/search",
+   "request": {
+    "filters": {
+     "op": "and",
+     "conditions": [
+      {
+       "field": "locations.country",
+       "type": "in",
+       "value": [
+        "GBR"
+       ]
+      },
+      {
+       "field": "headcount.total",
+       "type": ">=",
+       "value": 5
+      },
+      {
+       "field": "headcount.total",
+       "type": "<=",
+       "value": 300
+      }
+     ]
+    },
+    "search": {
+     "query": "CNC machining job shop"
+    },
+    "limit": 10
+   },
+   "result_count": 10,
+   "credits_est": 0.3,
+   "created_at": 1797660000,
+   "leads": 10,
+   "emails": 0,
+   "actions": {
+    "exported": 10
+   },
+   "outcomes": {},
+   "verdict": "In progress",
+   "verdict_reason": "Leads were saved; no replies yet.",
+   "parent_query_id": null,
+   "mode": "replay",
+   "intent": "Find owners of small UK CNC shops to pitch automated quoting",
+   "intent_source": "declared",
+   "goal_id": "g_11111111"
+  },
+  {
+   "query_id": "q_b2c3d4e5f6",
+   "agent_id": "prospector",
+   "run_id": "run_prospector_1",
+   "step": "find owners at those shops",
+   "endpoint": "person/search",
+   "request": {
+    "filters": {
+     "op": "and",
+     "conditions": [
+      {
+       "field": "experience.employment_details.current.crustdata_company_id",
+       "type": "in",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "field": "experience.employment_details.current.title",
+       "type": "(.)",
+       "value": "Owner"
+      }
+     ]
+    },
+    "limit": 10
+   },
+   "result_count": 8,
+   "credits_est": 2.0,
+   "created_at": 1797660060,
+   "leads": 8,
+   "emails": 0,
+   "actions": {
+    "exported": 8
+   },
+   "outcomes": {},
+   "verdict": "In progress",
+   "verdict_reason": "Leads were saved; no replies yet.",
+   "parent_query_id": "q_a1b2c3d4e5",
+   "mode": "replay",
+   "intent": "Find owners of small UK CNC shops to pitch automated quoting",
+   "intent_source": "declared",
+   "goal_id": "g_11111111"
+  },
+  {
+   "query_id": "q_c3d4e5f6a7",
+   "agent_id": "writer",
+   "run_id": "run_writer_1",
+   "step": "get emails for owners",
+   "endpoint": "person/contact/enrich",
+   "request": {
+    "professional_network_profile_urls": [
+     "https://linkedin.com/in/a",
+     "https://linkedin.com/in/b"
+    ]
+   },
+   "result_count": 2,
+   "credits_est": 2.0,
+   "created_at": 1797660120,
+   "leads": 2,
+   "emails": 2,
+   "actions": {
+    "email_sent": 2,
+    "replied": 1,
+    "meeting_booked": 1
+   },
+   "outcomes": {
+    "replied": 1,
+    "meeting_booked": 1
+   },
+   "verdict": "Paid off",
+   "verdict_reason": "1 reply and 1 meeting for 2.0 credits.",
+   "parent_query_id": "q_b2c3d4e5f6",
+   "mode": "replay",
+   "intent": "Find owners of small UK CNC shops to pitch automated quoting",
+   "intent_source": "declared",
+   "goal_id": "g_11111111"
+  },
+  {
+   "query_id": "q_d4e5f6a7b8",
+   "agent_id": "buyer-research",
+   "run_id": "run_buyer_1",
+   "step": "hiring CNC programmers",
+   "endpoint": "job/search",
+   "request": {
+    "filters": {
+     "op": "and",
+     "conditions": [
+      {
+       "field": "job_details.title",
+       "type": "(.)",
+       "value": "CNC Programmer"
+      },
+      {
+       "field": "company.locations.country",
+       "type": "in",
+       "value": [
+        "IND"
+       ]
+      }
+     ]
+    },
+    "limit": 25
+   },
+   "result_count": 0,
+   "credits_est": 0,
+   "created_at": 1797660180,
+   "leads": 0,
+   "emails": 0,
+   "actions": {},
+   "outcomes": {},
+   "verdict": "Wasted",
+   "verdict_reason": "The search returned nothing.",
+   "parent_query_id": null,
+   "mode": "replay",
+   "intent": "See whether Indian shops are hiring programmers, a sign they need quoting help",
+   "intent_source": "inferred",
+   "goal_id": "g_22222222"
+  },
+  {
+   "query_id": "q_e5f6a7b8c9",
+   "agent_id": "buyer-research",
+   "run_id": "run_buyer_1",
+   "step": "find shops in India",
+   "endpoint": "company/search",
+   "request": {
+    "filters": {
+     "op": "and",
+     "conditions": [
+      {
+       "field": "locations.country",
+       "type": "in",
+       "value": [
+        "IND"
+       ]
+      }
+     ]
+    },
+    "limit": 25
+   },
+   "result_count": 25,
+   "credits_est": 0.75,
+   "created_at": 1797660240,
+   "leads": 25,
+   "emails": 0,
+   "actions": {},
+   "outcomes": {},
+   "verdict": "Unused",
+   "verdict_reason": "25 people found, nothing done with them after 24 hours.",
+   "parent_query_id": null,
+   "mode": "replay",
+   "intent": "Find owners of small UK CNC shops to pitch automated quoting",
+   "intent_source": "declared",
+   "goal_id": "g_11111111"
+  },
+  {
+   "query_id": "q_f6a7b8c9d0",
+   "agent_id": "market-mapper",
+   "run_id": "run_mm_1",
+   "step": null,
+   "endpoint": "company/search",
+   "request": {
+    "filters": {
+     "op": "and",
+     "conditions": [
+      {
+       "field": "locations.country",
+       "type": "in",
+       "value": [
+        "IND"
+       ]
+      }
+     ]
+    },
+    "limit": 25
+   },
+   "result_count": 25,
+   "credits_est": 0.75,
+   "created_at": 1797660240,
+   "leads": 25,
+   "emails": 0,
+   "actions": {},
+   "outcomes": {},
+   "verdict": "Unused",
+   "verdict_reason": "25 people found, nothing done with them after 24 hours.",
+   "parent_query_id": null,
+   "mode": "replay",
+   "intent": "Map the size of the Indian CNC market",
+   "intent_source": "inferred",
+   "goal_id": null,
+   "intent_confidence": 0.72,
+   "suggested_goal_title": "Understand the Indian CNC market"
+  },
+  {
+   "query_id": "q_a7b8c9d0e1",
+   "agent_id": "market-mapper",
+   "run_id": "run_mm_1",
+   "step": null,
+   "endpoint": "company/search",
+   "request": {
+    "filters": {
+     "op": "and",
+     "conditions": [
+      {
+       "field": "locations.country",
+       "type": "in",
+       "value": [
+        "IND"
+       ]
+      }
+     ]
+    },
+    "limit": 25
+   },
+   "result_count": 25,
+   "credits_est": 0.75,
+   "created_at": 1797660240,
+   "leads": 25,
+   "emails": 0,
+   "actions": {},
+   "outcomes": {},
+   "verdict": "Unused",
+   "verdict_reason": "25 people found, nothing done with them after 24 hours.",
+   "parent_query_id": null,
+   "mode": "replay",
+   "intent": null,
+   "intent_source": "inferred",
+   "goal_id": null,
+   "intent_confidence": null,
+   "suggested_goal_title": null
+  }
+ ],
+ "query": {
+  "q_a1b2c3d4e5": {
+   "query": {
+    "query_id": "q_a1b2c3d4e5",
+    "agent_id": "prospector",
+    "run_id": "run_prospector_1",
+    "step": "find CNC shops UK",
+    "endpoint": "company/search",
+    "request": {
+     "filters": {
+      "op": "and",
+      "conditions": [
+       {
+        "field": "locations.country",
+        "type": "in",
+        "value": [
+         "GBR"
+        ]
+       },
+       {
+        "field": "headcount.total",
+        "type": ">=",
+        "value": 5
+       },
+       {
+        "field": "headcount.total",
+        "type": "<=",
+        "value": 300
+       }
+      ]
+     },
+     "search": {
+      "query": "CNC machining job shop"
+     },
+     "limit": 10
+    },
+    "result_count": 10,
+    "credits_est": 0.3,
+    "created_at": 1797660000,
+    "leads": 10,
+    "emails": 0,
+    "actions": {
+     "exported": 10
+    },
+    "outcomes": {},
+    "verdict": "In progress",
+    "verdict_reason": "Leads were saved; no replies yet.",
+    "parent_query_id": null,
+    "mode": "replay"
+   },
+   "request": {
+    "filters": {
+     "op": "and",
+     "conditions": [
+      {
+       "field": "locations.country",
+       "type": "in",
+       "value": [
+        "GBR"
+       ]
+      },
+      {
+       "field": "headcount.total",
+       "type": ">=",
+       "value": 5
+      },
+      {
+       "field": "headcount.total",
+       "type": "<=",
+       "value": 300
+      }
+     ]
+    },
+    "search": {
+     "query": "CNC machining job shop"
+    },
+    "limit": 10
+   },
+   "filters_text": [],
+   "entities": [
+    {
+     "lead_id": "ab12cd34ef56",
+     "kind": "company",
+     "name": "Midlands Precision Ltd",
+     "company": "Midlands Precision Ltd",
+     "domain": "midlandsprecision.example",
+     "email": null,
+     "profile_url": null,
+     "title": null,
+     "country": "GBR"
+    },
+    {
+     "lead_id": "cd34ef56ab12",
+     "kind": "person",
+     "name": "Sam Patel",
+     "company": "Midlands Precision Ltd",
+     "domain": null,
+     "email": null,
+     "profile_url": "https://linkedin.com/in/example",
+     "title": "Owner",
+     "country": "GBR"
+    }
+   ],
+   "events": [
+    {
+     "event_id": 1,
+     "ts": 1797660010,
+     "agent_id": "prospector",
+     "run_id": "run_prospector_1",
+     "query_id": "q_a1b2c3d4e5",
+     "type": "exported",
+     "detail": {
+      "note": "Saved 10 shops to the sales list"
+     },
+     "simulated": 0
+    }
+   ],
+   "parent": null,
+   "children": [
+    {
+     "query_id": "q_b2c3d4e5f6",
+     "step": "find owners at those shops",
+     "agent_id": "prospector"
+    }
+   ]
+  },
+  "q_b2c3d4e5f6": {
+   "query": {
+    "query_id": "q_b2c3d4e5f6",
+    "agent_id": "prospector",
+    "run_id": "run_prospector_1",
+    "step": "find owners at those shops",
+    "endpoint": "person/search",
+    "request": {
+     "filters": {
+      "op": "and",
+      "conditions": [
+       {
+        "field": "experience.employment_details.current.crustdata_company_id",
+        "type": "in",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "field": "experience.employment_details.current.title",
+        "type": "(.)",
+        "value": "Owner"
+       }
+      ]
+     },
+     "limit": 10
+    },
+    "result_count": 8,
+    "credits_est": 2.0,
+    "created_at": 1797660060,
+    "leads": 8,
+    "emails": 0,
+    "actions": {
+     "exported": 8
+    },
+    "outcomes": {},
+    "verdict": "In progress",
+    "verdict_reason": "Leads were saved; no replies yet.",
+    "parent_query_id": "q_a1b2c3d4e5",
+    "mode": "replay"
+   },
+   "request": {
+    "filters": {
+     "op": "and",
+     "conditions": [
+      {
+       "field": "experience.employment_details.current.crustdata_company_id",
+       "type": "in",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "field": "experience.employment_details.current.title",
+       "type": "(.)",
+       "value": "Owner"
+      }
+     ]
+    },
+    "limit": 10
+   },
+   "filters_text": [],
+   "entities": [
+    {
+     "lead_id": "ab12cd34ef56",
+     "kind": "company",
+     "name": "Midlands Precision Ltd",
+     "company": "Midlands Precision Ltd",
+     "domain": "midlandsprecision.example",
+     "email": null,
+     "profile_url": null,
+     "title": null,
+     "country": "GBR"
+    },
+    {
+     "lead_id": "cd34ef56ab12",
+     "kind": "person",
+     "name": "Sam Patel",
+     "company": "Midlands Precision Ltd",
+     "domain": null,
+     "email": null,
+     "profile_url": "https://linkedin.com/in/example",
+     "title": "Owner",
+     "country": "GBR"
+    }
+   ],
+   "events": [],
+   "parent": {
+    "query_id": "q_a1b2c3d4e5",
+    "step": "find CNC shops UK"
+   },
+   "children": [
+    {
+     "query_id": "q_c3d4e5f6a7",
+     "step": "get emails for owners",
+     "agent_id": "writer"
+    }
+   ]
+  },
+  "q_c3d4e5f6a7": {
+   "query": {
+    "query_id": "q_c3d4e5f6a7",
+    "agent_id": "writer",
+    "run_id": "run_writer_1",
+    "step": "get emails for owners",
+    "endpoint": "person/contact/enrich",
+    "request": {
+     "professional_network_profile_urls": [
+      "https://linkedin.com/in/a",
+      "https://linkedin.com/in/b"
+     ]
+    },
+    "result_count": 2,
+    "credits_est": 2.0,
+    "created_at": 1797660120,
+    "leads": 2,
+    "emails": 2,
+    "actions": {
+     "email_sent": 2,
+     "replied": 1,
+     "meeting_booked": 1
+    },
+    "outcomes": {
+     "replied": 1,
+     "meeting_booked": 1
+    },
+    "verdict": "Paid off",
+    "verdict_reason": "1 reply and 1 meeting for 2.0 credits.",
+    "parent_query_id": "q_b2c3d4e5f6",
+    "mode": "replay"
+   },
+   "request": {
+    "professional_network_profile_urls": [
+     "https://linkedin.com/in/a",
+     "https://linkedin.com/in/b"
+    ]
+   },
+   "filters_text": [],
+   "entities": [
+    {
+     "lead_id": "ab12cd34ef56",
+     "kind": "company",
+     "name": "Midlands Precision Ltd",
+     "company": "Midlands Precision Ltd",
+     "domain": "midlandsprecision.example",
+     "email": null,
+     "profile_url": null,
+     "title": null,
+     "country": "GBR"
+    },
+    {
+     "lead_id": "cd34ef56ab12",
+     "kind": "person",
+     "name": "Sam Patel",
+     "company": "Midlands Precision Ltd",
+     "domain": null,
+     "email": null,
+     "profile_url": "https://linkedin.com/in/example",
+     "title": "Owner",
+     "country": "GBR"
+    }
+   ],
+   "events": [
+    {
+     "event_id": 2,
+     "ts": 1797660200,
+     "agent_id": "writer",
+     "run_id": "run_writer_1",
+     "query_id": "q_c3d4e5f6a7",
+     "type": "email_sent",
+     "detail": {
+      "to": "owner@example-shop.co.uk"
+     },
+     "simulated": 1
+    },
+    {
+     "event_id": 3,
+     "ts": 1797660900,
+     "agent_id": "writer",
+     "run_id": "run_writer_1",
+     "query_id": "q_c3d4e5f6a7",
+     "type": "replied",
+     "detail": {
+      "note": "Asked for a quote"
+     },
+     "simulated": 1,
+     "match_method": "email"
+    },
+    {
+     "event_id": 4,
+     "ts": 1797661500,
+     "agent_id": "writer",
+     "run_id": "run_writer_1",
+     "query_id": "q_c3d4e5f6a7",
+     "type": "meeting_booked",
+     "detail": {},
+     "simulated": 1,
+     "match_method": "email"
+    }
+   ],
+   "parent": {
+    "query_id": "q_b2c3d4e5f6",
+    "step": "find owners at those shops"
+   },
+   "children": []
+  },
+  "q_d4e5f6a7b8": {
+   "query": {
+    "query_id": "q_d4e5f6a7b8",
+    "agent_id": "buyer-research",
+    "run_id": "run_buyer_1",
+    "step": "hiring CNC programmers",
+    "endpoint": "job/search",
+    "request": {
+     "filters": {
+      "op": "and",
+      "conditions": [
+       {
+        "field": "job_details.title",
+        "type": "(.)",
+        "value": "CNC Programmer"
+       },
+       {
+        "field": "company.locations.country",
+        "type": "in",
+        "value": [
+         "IND"
+        ]
+       }
+      ]
+     },
+     "limit": 25
+    },
+    "result_count": 0,
+    "credits_est": 0,
+    "created_at": 1797660180,
+    "leads": 0,
+    "emails": 0,
+    "actions": {},
+    "outcomes": {},
+    "verdict": "Wasted",
+    "verdict_reason": "The search returned nothing.",
+    "parent_query_id": null,
+    "mode": "replay"
+   },
+   "request": {
+    "filters": {
+     "op": "and",
+     "conditions": [
+      {
+       "field": "job_details.title",
+       "type": "(.)",
+       "value": "CNC Programmer"
+      },
+      {
+       "field": "company.locations.country",
+       "type": "in",
+       "value": [
+        "IND"
+       ]
+      }
+     ]
+    },
+    "limit": 25
+   },
+   "filters_text": [],
+   "entities": [
+    {
+     "lead_id": "ab12cd34ef56",
+     "kind": "company",
+     "name": "Midlands Precision Ltd",
+     "company": "Midlands Precision Ltd",
+     "domain": "midlandsprecision.example",
+     "email": null,
+     "profile_url": null,
+     "title": null,
+     "country": "GBR"
+    },
+    {
+     "lead_id": "cd34ef56ab12",
+     "kind": "person",
+     "name": "Sam Patel",
+     "company": "Midlands Precision Ltd",
+     "domain": null,
+     "email": null,
+     "profile_url": "https://linkedin.com/in/example",
+     "title": "Owner",
+     "country": "GBR"
+    }
+   ],
+   "events": [],
+   "parent": null,
+   "children": []
+  },
+  "q_e5f6a7b8c9": {
+   "query": {
+    "query_id": "q_e5f6a7b8c9",
+    "agent_id": "buyer-research",
+    "run_id": "run_buyer_1",
+    "step": "find shops in India",
+    "endpoint": "company/search",
+    "request": {
+     "filters": {
+      "op": "and",
+      "conditions": [
+       {
+        "field": "locations.country",
+        "type": "in",
+        "value": [
+         "IND"
+        ]
+       }
+      ]
+     },
+     "limit": 25
+    },
+    "result_count": 25,
+    "credits_est": 0.75,
+    "created_at": 1797660240,
+    "leads": 25,
+    "emails": 0,
+    "actions": {},
+    "outcomes": {},
+    "verdict": "Unused",
+    "verdict_reason": "25 people found, nothing done with them after 24 hours.",
+    "parent_query_id": null,
+    "mode": "replay"
+   },
+   "request": {
+    "filters": {
+     "op": "and",
+     "conditions": [
+      {
+       "field": "locations.country",
+       "type": "in",
+       "value": [
+        "IND"
+       ]
+      }
+     ]
+    },
+    "limit": 25
+   },
+   "filters_text": [],
+   "entities": [
+    {
+     "lead_id": "ab12cd34ef56",
+     "kind": "company",
+     "name": "Midlands Precision Ltd",
+     "company": "Midlands Precision Ltd",
+     "domain": "midlandsprecision.example",
+     "email": null,
+     "profile_url": null,
+     "title": null,
+     "country": "GBR"
+    },
+    {
+     "lead_id": "cd34ef56ab12",
+     "kind": "person",
+     "name": "Sam Patel",
+     "company": "Midlands Precision Ltd",
+     "domain": null,
+     "email": null,
+     "profile_url": "https://linkedin.com/in/example",
+     "title": "Owner",
+     "country": "GBR"
+    }
+   ],
+   "events": [],
+   "parent": null,
+   "children": []
+  },
+  "q_f6a7b8c9d0": {
+   "query": {
+    "query_id": "q_f6a7b8c9d0",
+    "agent_id": "market-mapper",
+    "run_id": "run_mm_1",
+    "step": null,
+    "endpoint": "company/search",
+    "request": {
+     "filters": {
+      "op": "and",
+      "conditions": [
+       {
+        "field": "locations.country",
+        "type": "in",
+        "value": [
+         "IND"
+        ]
+       }
+      ]
+     },
+     "limit": 25
+    },
+    "result_count": 25,
+    "credits_est": 0.75,
+    "created_at": 1797660240,
+    "leads": 25,
+    "emails": 0,
+    "actions": {},
+    "outcomes": {},
+    "verdict": "Unused",
+    "verdict_reason": "25 people found, nothing done with them after 24 hours.",
+    "parent_query_id": null,
+    "mode": "replay",
+    "intent": "Map the size of the Indian CNC market",
+    "intent_source": "inferred",
+    "goal_id": null,
+    "intent_confidence": 0.72,
+    "suggested_goal_title": "Understand the Indian CNC market"
+   },
+   "request": {
+    "filters": {
+     "op": "and",
+     "conditions": [
+      {
+       "field": "locations.country",
+       "type": "in",
+       "value": [
+        "IND"
+       ]
+      }
+     ]
+    },
+    "limit": 25
+   },
+   "entities": [],
+   "events": [],
+   "children": []
+  },
+  "q_a7b8c9d0e1": {
+   "query": {
+    "query_id": "q_a7b8c9d0e1",
+    "agent_id": "market-mapper",
+    "run_id": "run_mm_1",
+    "step": null,
+    "endpoint": "company/search",
+    "request": {
+     "filters": {
+      "op": "and",
+      "conditions": [
+       {
+        "field": "locations.country",
+        "type": "in",
+        "value": [
+         "IND"
+        ]
+       }
+      ]
+     },
+     "limit": 25
+    },
+    "result_count": 25,
+    "credits_est": 0.75,
+    "created_at": 1797660240,
+    "leads": 25,
+    "emails": 0,
+    "actions": {},
+    "outcomes": {},
+    "verdict": "Unused",
+    "verdict_reason": "25 people found, nothing done with them after 24 hours.",
+    "parent_query_id": null,
+    "mode": "replay",
+    "intent": null,
+    "intent_source": "inferred",
+    "goal_id": null,
+    "intent_confidence": null,
+    "suggested_goal_title": null
+   },
+   "request": {
+    "filters": {
+     "op": "and",
+     "conditions": [
+      {
+       "field": "locations.country",
+       "type": "in",
+       "value": [
+        "IND"
+       ]
+      }
+     ]
+    },
+    "limit": 25
+   },
+   "entities": [],
+   "events": [],
+   "children": []
+  }
+ },
+ "runs": [
+  {
+   "run_id": "run_prospector_1",
+   "agent_id": "prospector",
+   "goal": "Find UK CNC shops to contact",
+   "started_at": 1797660000,
+   "status": "done"
+  },
+  {
+   "run_id": "run_writer_1",
+   "agent_id": "writer",
+   "goal": "Email the owners",
+   "started_at": 1797660100,
+   "status": "done"
+  },
+  {
+   "run_id": "run_buyer_1",
+   "agent_id": "buyer-research",
+   "goal": "Find India shops hiring",
+   "started_at": 1797660180,
+   "status": "running"
+  }
+ ],
+ "run": {
+  "run_prospector_1": {
+   "run": {
+    "run_id": "run_prospector_1",
+    "agent_id": "prospector",
+    "goal": "Find UK CNC shops to contact",
+    "started_at": 1797660000,
+    "status": "done"
+   },
+   "queries": [
+    {
+     "query_id": "q_a1b2c3d4e5",
+     "agent_id": "prospector",
+     "run_id": "run_prospector_1",
+     "step": "find CNC shops UK",
+     "endpoint": "company/search",
+     "request": {
+      "filters": {
+       "op": "and",
+       "conditions": [
+        {
+         "field": "locations.country",
+         "type": "in",
+         "value": [
+          "GBR"
+         ]
+        },
+        {
+         "field": "headcount.total",
+         "type": ">=",
+         "value": 5
+        },
+        {
+         "field": "headcount.total",
+         "type": "<=",
+         "value": 300
+        }
+       ]
+      },
+      "search": {
+       "query": "CNC machining job shop"
+      },
+      "limit": 10
+     },
+     "result_count": 10,
+     "credits_est": 0.3,
+     "created_at": 1797660000,
+     "leads": 10,
+     "emails": 0,
+     "actions": {
+      "exported": 10
+     },
+     "outcomes": {},
+     "verdict": "In progress",
+     "verdict_reason": "Leads were saved; no replies yet.",
+     "parent_query_id": null,
+     "mode": "replay"
+    },
+    {
+     "query_id": "q_b2c3d4e5f6",
+     "agent_id": "prospector",
+     "run_id": "run_prospector_1",
+     "step": "find owners at those shops",
+     "endpoint": "person/search",
+     "request": {
+      "filters": {
+       "op": "and",
+       "conditions": [
+        {
+         "field": "experience.employment_details.current.crustdata_company_id",
+         "type": "in",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "field": "experience.employment_details.current.title",
+         "type": "(.)",
+         "value": "Owner"
+        }
+       ]
+      },
+      "limit": 10
+     },
+     "result_count": 8,
+     "credits_est": 2.0,
+     "created_at": 1797660060,
+     "leads": 8,
+     "emails": 0,
+     "actions": {
+      "exported": 8
+     },
+     "outcomes": {},
+     "verdict": "In progress",
+     "verdict_reason": "Leads were saved; no replies yet.",
+     "parent_query_id": "q_a1b2c3d4e5",
+     "mode": "replay"
+    }
+   ],
+   "events": [
+    {
+     "event_id": 1,
+     "ts": 1797660010,
+     "agent_id": "prospector",
+     "run_id": "run_prospector_1",
+     "query_id": "q_a1b2c3d4e5",
+     "type": "exported",
+     "detail": {
+      "note": "Saved 10 shops to the sales list"
+     },
+     "simulated": 0
+    }
+   ]
+  },
+  "run_writer_1": {
+   "run": {
+    "run_id": "run_writer_1",
+    "agent_id": "writer",
+    "goal": "Email the owners",
+    "started_at": 1797660100,
+    "status": "done"
+   },
+   "queries": [
+    {
+     "query_id": "q_c3d4e5f6a7",
+     "agent_id": "writer",
+     "run_id": "run_writer_1",
+     "step": "get emails for owners",
+     "endpoint": "person/contact/enrich",
+     "request": {
+      "professional_network_profile_urls": [
+       "https://linkedin.com/in/a",
+       "https://linkedin.com/in/b"
+      ]
+     },
+     "result_count": 2,
+     "credits_est": 2.0,
+     "created_at": 1797660120,
+     "leads": 2,
+     "emails": 2,
+     "actions": {
+      "email_sent": 2,
+      "replied": 1,
+      "meeting_booked": 1
+     },
+     "outcomes": {
+      "replied": 1,
+      "meeting_booked": 1
+     },
+     "verdict": "Paid off",
+     "verdict_reason": "1 reply and 1 meeting for 2.0 credits.",
+     "parent_query_id": "q_b2c3d4e5f6",
+     "mode": "replay"
+    }
+   ],
+   "events": [
+    {
+     "event_id": 2,
+     "ts": 1797660200,
+     "agent_id": "writer",
+     "run_id": "run_writer_1",
+     "query_id": "q_c3d4e5f6a7",
+     "type": "email_sent",
+     "detail": {
+      "to": "owner@example-shop.co.uk"
+     },
+     "simulated": 1
+    },
+    {
+     "event_id": 3,
+     "ts": 1797660900,
+     "agent_id": "writer",
+     "run_id": "run_writer_1",
+     "query_id": "q_c3d4e5f6a7",
+     "type": "replied",
+     "detail": {
+      "note": "Asked for a quote"
+     },
+     "simulated": 1
+    },
+    {
+     "event_id": 4,
+     "ts": 1797661500,
+     "agent_id": "writer",
+     "run_id": "run_writer_1",
+     "query_id": "q_c3d4e5f6a7",
+     "type": "meeting_booked",
+     "detail": {},
+     "simulated": 1
+    }
+   ]
+  },
+  "run_buyer_1": {
+   "run": {
+    "run_id": "run_buyer_1",
+    "agent_id": "buyer-research",
+    "goal": "Find India shops hiring",
+    "started_at": 1797660180,
+    "status": "running"
+   },
+   "queries": [
+    {
+     "query_id": "q_d4e5f6a7b8",
+     "agent_id": "buyer-research",
+     "run_id": "run_buyer_1",
+     "step": "hiring CNC programmers",
+     "endpoint": "job/search",
+     "request": {
+      "filters": {
+       "op": "and",
+       "conditions": [
+        {
+         "field": "job_details.title",
+         "type": "(.)",
+         "value": "CNC Programmer"
+        },
+        {
+         "field": "company.locations.country",
+         "type": "in",
+         "value": [
+          "IND"
+         ]
+        }
+       ]
+      },
+      "limit": 25
+     },
+     "result_count": 0,
+     "credits_est": 0,
+     "created_at": 1797660180,
+     "leads": 0,
+     "emails": 0,
+     "actions": {},
+     "outcomes": {},
+     "verdict": "Wasted",
+     "verdict_reason": "The search returned nothing.",
+     "parent_query_id": null,
+     "mode": "replay"
+    },
+    {
+     "query_id": "q_e5f6a7b8c9",
+     "agent_id": "buyer-research",
+     "run_id": "run_buyer_1",
+     "step": "find shops in India",
+     "endpoint": "company/search",
+     "request": {
+      "filters": {
+       "op": "and",
+       "conditions": [
+        {
+         "field": "locations.country",
+         "type": "in",
+         "value": [
+          "IND"
+         ]
+        }
+       ]
+      },
+      "limit": 25
+     },
+     "result_count": 25,
+     "credits_est": 0.75,
+     "created_at": 1797660240,
+     "leads": 25,
+     "emails": 0,
+     "actions": {},
+     "outcomes": {},
+     "verdict": "Unused",
+     "verdict_reason": "25 people found, nothing done with them after 24 hours.",
+     "parent_query_id": null,
+     "mode": "replay"
+    }
+   ],
+   "events": []
+  }
+ },
+ "ask": {
+  "answer": "The best search was q_c3d4e5f6a7: 2 credits led to 1 reply and 1 meeting. q_d4e5f6a7b8 returned nothing and q_e5f6a7b8c9 found 25 people nobody followed up on.",
+  "used": [
+   "q_c3d4e5f6a7",
+   "q_d4e5f6a7b8",
+   "q_e5f6a7b8c9"
+  ]
+ },
+ "unassigned": {
+  "queries": [
+   {
+    "query_id": "q_f6a7b8c9d0",
+    "agent_id": "market-mapper",
+    "run_id": "run_mm_1",
+    "step": null,
+    "endpoint": "company/search",
+    "request": {
+     "filters": {
+      "op": "and",
+      "conditions": [
+       {
+        "field": "locations.country",
+        "type": "in",
+        "value": [
+         "IND"
+        ]
+       }
+      ]
+     },
+     "limit": 25
+    },
+    "result_count": 25,
+    "credits_est": 0.75,
+    "created_at": 1797660240,
+    "leads": 25,
+    "emails": 0,
+    "actions": {},
+    "outcomes": {},
+    "verdict": "Unused",
+    "verdict_reason": "25 people found, nothing done with them after 24 hours.",
+    "parent_query_id": null,
+    "mode": "replay",
+    "intent": "Map the size of the Indian CNC market",
+    "intent_source": "inferred",
+    "goal_id": null,
+    "intent_confidence": 0.72,
+    "suggested_goal_title": "Understand the Indian CNC market"
+   },
+   {
+    "query_id": "q_a7b8c9d0e1",
+    "agent_id": "market-mapper",
+    "run_id": "run_mm_1",
+    "step": null,
+    "endpoint": "company/search",
+    "request": {
+     "filters": {
+      "op": "and",
+      "conditions": [
+       {
+        "field": "locations.country",
+        "type": "in",
+        "value": [
+         "IND"
+        ]
+       }
+      ]
+     },
+     "limit": 25
+    },
+    "result_count": 25,
+    "credits_est": 0.75,
+    "created_at": 1797660240,
+    "leads": 25,
+    "emails": 0,
+    "actions": {},
+    "outcomes": {},
+    "verdict": "Unused",
+    "verdict_reason": "25 people found, nothing done with them after 24 hours.",
+    "parent_query_id": null,
+    "mode": "replay",
+    "intent": null,
+    "intent_source": "inferred",
+    "goal_id": null,
+    "intent_confidence": null,
+    "suggested_goal_title": null
+   }
+  ]
+ },
+ "goals": {
+  "goals": [
+   {
+    "goal_id": "g_11111111",
+    "title": "Book meetings with UK CNC shop owners",
+    "success_metric": "meeting_booked",
+    "target": 5,
+    "status": "open",
+    "progress": {
+     "done": 1
+    },
+    "credits": 4.3,
+    "cost_per_outcome": 4.3,
+    "agents": [
+     "prospector",
+     "writer"
+    ],
+    "queries": [
+     {
+      "query_id": "q_a1b2c3d4e5",
+      "agent_id": "prospector",
+      "run_id": "run_prospector_1",
+      "step": "find CNC shops UK",
+      "endpoint": "company/search",
+      "request": {
+       "filters": {
+        "op": "and",
+        "conditions": [
+         {
+          "field": "locations.country",
+          "type": "in",
+          "value": [
+           "GBR"
+          ]
+         },
+         {
+          "field": "headcount.total",
+          "type": ">=",
+          "value": 5
+         },
+         {
+          "field": "headcount.total",
+          "type": "<=",
+          "value": 300
+         }
+        ]
+       },
+       "search": {
+        "query": "CNC machining job shop"
+       },
+       "limit": 10
+      },
+      "result_count": 10,
+      "credits_est": 0.3,
+      "created_at": 1797660000,
+      "leads": 10,
+      "emails": 0,
+      "actions": {
+       "exported": 10
+      },
+      "outcomes": {},
+      "verdict": "In progress",
+      "verdict_reason": "Leads were saved; no replies yet.",
+      "parent_query_id": null,
+      "mode": "replay",
+      "intent": "Find owners of small UK CNC shops to pitch automated quoting",
+      "intent_source": "declared",
+      "goal_id": "g_11111111"
+     },
+     {
+      "query_id": "q_b2c3d4e5f6",
+      "agent_id": "prospector",
+      "run_id": "run_prospector_1",
+      "step": "find owners at those shops",
+      "endpoint": "person/search",
+      "request": {
+       "filters": {
+        "op": "and",
+        "conditions": [
+         {
+          "field": "experience.employment_details.current.crustdata_company_id",
+          "type": "in",
+          "value": [
+           1,
+           2,
+           3
+          ]
+         },
+         {
+          "field": "experience.employment_details.current.title",
+          "type": "(.)",
+          "value": "Owner"
+         }
+        ]
+       },
+       "limit": 10
+      },
+      "result_count": 8,
+      "credits_est": 2.0,
+      "created_at": 1797660060,
+      "leads": 8,
+      "emails": 0,
+      "actions": {
+       "exported": 8
+      },
+      "outcomes": {},
+      "verdict": "In progress",
+      "verdict_reason": "Leads were saved; no replies yet.",
+      "parent_query_id": "q_a1b2c3d4e5",
+      "mode": "replay",
+      "intent": "Find owners of small UK CNC shops to pitch automated quoting",
+      "intent_source": "declared",
+      "goal_id": "g_11111111"
+     },
+     {
+      "query_id": "q_c3d4e5f6a7",
+      "agent_id": "writer",
+      "run_id": "run_writer_1",
+      "step": "get emails for owners",
+      "endpoint": "person/contact/enrich",
+      "request": {
+       "professional_network_profile_urls": [
+        "https://linkedin.com/in/a",
+        "https://linkedin.com/in/b"
+       ]
+      },
+      "result_count": 2,
+      "credits_est": 2.0,
+      "created_at": 1797660120,
+      "leads": 2,
+      "emails": 2,
+      "actions": {
+       "email_sent": 2,
+       "replied": 1,
+       "meeting_booked": 1
+      },
+      "outcomes": {
+       "replied": 1,
+       "meeting_booked": 1
+      },
+      "verdict": "Paid off",
+      "verdict_reason": "1 reply and 1 meeting for 2.0 credits.",
+      "parent_query_id": "q_b2c3d4e5f6",
+      "mode": "replay",
+      "intent": "Find owners of small UK CNC shops to pitch automated quoting",
+      "intent_source": "declared",
+      "goal_id": "g_11111111"
+     }
+    ]
+   },
+   {
+    "goal_id": "g_22222222",
+    "title": "Find shops in India that are hiring",
+    "success_metric": "exported",
+    "target": 20,
+    "status": "open",
+    "progress": {
+     "done": 0
+    },
+    "credits": 0.75,
+    "cost_per_outcome": null,
+    "agents": [
+     "buyer-research"
+    ],
+    "queries": [
+     {
+      "query_id": "q_d4e5f6a7b8",
+      "agent_id": "buyer-research",
+      "run_id": "run_buyer_1",
+      "step": "hiring CNC programmers",
+      "endpoint": "job/search",
+      "request": {
+       "filters": {
+        "op": "and",
+        "conditions": [
+         {
+          "field": "job_details.title",
+          "type": "(.)",
+          "value": "CNC Programmer"
+         },
+         {
+          "field": "company.locations.country",
+          "type": "in",
+          "value": [
+           "IND"
+          ]
+         }
+        ]
+       },
+       "limit": 25
+      },
+      "result_count": 0,
+      "credits_est": 0,
+      "created_at": 1797660180,
+      "leads": 0,
+      "emails": 0,
+      "actions": {},
+      "outcomes": {},
+      "verdict": "Wasted",
+      "verdict_reason": "The search returned nothing.",
+      "parent_query_id": null,
+      "mode": "replay",
+      "intent": "See whether Indian shops are hiring programmers, a sign they need quoting help",
+      "intent_source": "inferred",
+      "goal_id": "g_22222222"
+     },
+     {
+      "query_id": "q_e5f6a7b8c9",
+      "agent_id": "buyer-research",
+      "run_id": "run_buyer_1",
+      "step": "find shops in India",
+      "endpoint": "company/search",
+      "request": {
+       "filters": {
+        "op": "and",
+        "conditions": [
+         {
+          "field": "locations.country",
+          "type": "in",
+          "value": [
+           "IND"
+          ]
+         }
+        ]
+       },
+       "limit": 25
+      },
+      "result_count": 25,
+      "credits_est": 0.75,
+      "created_at": 1797660240,
+      "leads": 25,
+      "emails": 0,
+      "actions": {},
+      "outcomes": {},
+      "verdict": "Unused",
+      "verdict_reason": "25 people found, nothing done with them after 24 hours.",
+      "parent_query_id": null,
+      "mode": "replay",
+      "intent": "Find owners of small UK CNC shops to pitch automated quoting",
+      "intent_source": "declared",
+      "goal_id": "g_11111111"
+     }
+    ]
+   }
+  ]
+ },
+ "goal": {
+  "g_11111111": {
+   "goal": {
+    "goal_id": "g_11111111",
+    "title": "Book meetings with UK CNC shop owners",
+    "success_metric": "meeting_booked",
+    "target": 5,
+    "status": "open",
+    "progress": {
+     "done": 1
+    },
+    "credits": 4.3,
+    "cost_per_outcome": 4.3,
+    "agents": [
+     "prospector",
+     "writer"
+    ],
+    "queries": [
+     {
+      "query_id": "q_a1b2c3d4e5",
+      "agent_id": "prospector",
+      "run_id": "run_prospector_1",
+      "step": "find CNC shops UK",
+      "endpoint": "company/search",
+      "request": {
+       "filters": {
+        "op": "and",
+        "conditions": [
+         {
+          "field": "locations.country",
+          "type": "in",
+          "value": [
+           "GBR"
+          ]
+         },
+         {
+          "field": "headcount.total",
+          "type": ">=",
+          "value": 5
+         },
+         {
+          "field": "headcount.total",
+          "type": "<=",
+          "value": 300
+         }
+        ]
+       },
+       "search": {
+        "query": "CNC machining job shop"
+       },
+       "limit": 10
+      },
+      "result_count": 10,
+      "credits_est": 0.3,
+      "created_at": 1797660000,
+      "leads": 10,
+      "emails": 0,
+      "actions": {
+       "exported": 10
+      },
+      "outcomes": {},
+      "verdict": "In progress",
+      "verdict_reason": "Leads were saved; no replies yet.",
+      "parent_query_id": null,
+      "mode": "replay",
+      "intent": "Find owners of small UK CNC shops to pitch automated quoting",
+      "intent_source": "declared",
+      "goal_id": "g_11111111"
+     },
+     {
+      "query_id": "q_b2c3d4e5f6",
+      "agent_id": "prospector",
+      "run_id": "run_prospector_1",
+      "step": "find owners at those shops",
+      "endpoint": "person/search",
+      "request": {
+       "filters": {
+        "op": "and",
+        "conditions": [
+         {
+          "field": "experience.employment_details.current.crustdata_company_id",
+          "type": "in",
+          "value": [
+           1,
+           2,
+           3
+          ]
+         },
+         {
+          "field": "experience.employment_details.current.title",
+          "type": "(.)",
+          "value": "Owner"
+         }
+        ]
+       },
+       "limit": 10
+      },
+      "result_count": 8,
+      "credits_est": 2.0,
+      "created_at": 1797660060,
+      "leads": 8,
+      "emails": 0,
+      "actions": {
+       "exported": 8
+      },
+      "outcomes": {},
+      "verdict": "In progress",
+      "verdict_reason": "Leads were saved; no replies yet.",
+      "parent_query_id": "q_a1b2c3d4e5",
+      "mode": "replay",
+      "intent": "Find owners of small UK CNC shops to pitch automated quoting",
+      "intent_source": "declared",
+      "goal_id": "g_11111111"
+     },
+     {
+      "query_id": "q_c3d4e5f6a7",
+      "agent_id": "writer",
+      "run_id": "run_writer_1",
+      "step": "get emails for owners",
+      "endpoint": "person/contact/enrich",
+      "request": {
+       "professional_network_profile_urls": [
+        "https://linkedin.com/in/a",
+        "https://linkedin.com/in/b"
+       ]
+      },
+      "result_count": 2,
+      "credits_est": 2.0,
+      "created_at": 1797660120,
+      "leads": 2,
+      "emails": 2,
+      "actions": {
+       "email_sent": 2,
+       "replied": 1,
+       "meeting_booked": 1
+      },
+      "outcomes": {
+       "replied": 1,
+       "meeting_booked": 1
+      },
+      "verdict": "Paid off",
+      "verdict_reason": "1 reply and 1 meeting for 2.0 credits.",
+      "parent_query_id": "q_b2c3d4e5f6",
+      "mode": "replay",
+      "intent": "Find owners of small UK CNC shops to pitch automated quoting",
+      "intent_source": "declared",
+      "goal_id": "g_11111111"
+     }
+    ]
+   },
+   "queries": [
+    {
+     "query_id": "q_a1b2c3d4e5",
+     "agent_id": "prospector",
+     "run_id": "run_prospector_1",
+     "step": "find CNC shops UK",
+     "endpoint": "company/search",
+     "request": {
+      "filters": {
+       "op": "and",
+       "conditions": [
+        {
+         "field": "locations.country",
+         "type": "in",
+         "value": [
+          "GBR"
+         ]
+        },
+        {
+         "field": "headcount.total",
+         "type": ">=",
+         "value": 5
+        },
+        {
+         "field": "headcount.total",
+         "type": "<=",
+         "value": 300
+        }
+       ]
+      },
+      "search": {
+       "query": "CNC machining job shop"
+      },
+      "limit": 10
+     },
+     "result_count": 10,
+     "credits_est": 0.3,
+     "created_at": 1797660000,
+     "leads": 10,
+     "emails": 0,
+     "actions": {
+      "exported": 10
+     },
+     "outcomes": {},
+     "verdict": "In progress",
+     "verdict_reason": "Leads were saved; no replies yet.",
+     "parent_query_id": null,
+     "mode": "replay",
+     "intent": "Find owners of small UK CNC shops to pitch automated quoting",
+     "intent_source": "declared",
+     "goal_id": "g_11111111"
+    },
+    {
+     "query_id": "q_b2c3d4e5f6",
+     "agent_id": "prospector",
+     "run_id": "run_prospector_1",
+     "step": "find owners at those shops",
+     "endpoint": "person/search",
+     "request": {
+      "filters": {
+       "op": "and",
+       "conditions": [
+        {
+         "field": "experience.employment_details.current.crustdata_company_id",
+         "type": "in",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "field": "experience.employment_details.current.title",
+         "type": "(.)",
+         "value": "Owner"
+        }
+       ]
+      },
+      "limit": 10
+     },
+     "result_count": 8,
+     "credits_est": 2.0,
+     "created_at": 1797660060,
+     "leads": 8,
+     "emails": 0,
+     "actions": {
+      "exported": 8
+     },
+     "outcomes": {},
+     "verdict": "In progress",
+     "verdict_reason": "Leads were saved; no replies yet.",
+     "parent_query_id": "q_a1b2c3d4e5",
+     "mode": "replay",
+     "intent": "Find owners of small UK CNC shops to pitch automated quoting",
+     "intent_source": "declared",
+     "goal_id": "g_11111111"
+    },
+    {
+     "query_id": "q_c3d4e5f6a7",
+     "agent_id": "writer",
+     "run_id": "run_writer_1",
+     "step": "get emails for owners",
+     "endpoint": "person/contact/enrich",
+     "request": {
+      "professional_network_profile_urls": [
+       "https://linkedin.com/in/a",
+       "https://linkedin.com/in/b"
+      ]
+     },
+     "result_count": 2,
+     "credits_est": 2.0,
+     "created_at": 1797660120,
+     "leads": 2,
+     "emails": 2,
+     "actions": {
+      "email_sent": 2,
+      "replied": 1,
+      "meeting_booked": 1
+     },
+     "outcomes": {
+      "replied": 1,
+      "meeting_booked": 1
+     },
+     "verdict": "Paid off",
+     "verdict_reason": "1 reply and 1 meeting for 2.0 credits.",
+     "parent_query_id": "q_b2c3d4e5f6",
+     "mode": "replay",
+     "intent": "Find owners of small UK CNC shops to pitch automated quoting",
+     "intent_source": "declared",
+     "goal_id": "g_11111111"
+    }
+   ],
+   "runs": [
+    {
+     "run_id": "run_prospector_1",
+     "agent_id": "prospector",
+     "goal": "Find UK CNC shops to contact",
+     "started_at": 1797660000,
+     "status": "done"
+    },
+    {
+     "run_id": "run_writer_1",
+     "agent_id": "writer",
+     "goal": "Email the owners",
+     "started_at": 1797660100,
+     "status": "done"
+    }
+   ]
+  },
+  "g_22222222": {
+   "goal": {
+    "goal_id": "g_22222222",
+    "title": "Find shops in India that are hiring",
+    "success_metric": "exported",
+    "target": 20,
+    "status": "open",
+    "progress": {
+     "done": 0
+    },
+    "credits": 0.75,
+    "cost_per_outcome": null,
+    "agents": [
+     "buyer-research"
+    ],
+    "queries": [
+     {
+      "query_id": "q_d4e5f6a7b8",
+      "agent_id": "buyer-research",
+      "run_id": "run_buyer_1",
+      "step": "hiring CNC programmers",
+      "endpoint": "job/search",
+      "request": {
+       "filters": {
+        "op": "and",
+        "conditions": [
+         {
+          "field": "job_details.title",
+          "type": "(.)",
+          "value": "CNC Programmer"
+         },
+         {
+          "field": "company.locations.country",
+          "type": "in",
+          "value": [
+           "IND"
+          ]
+         }
+        ]
+       },
+       "limit": 25
+      },
+      "result_count": 0,
+      "credits_est": 0,
+      "created_at": 1797660180,
+      "leads": 0,
+      "emails": 0,
+      "actions": {},
+      "outcomes": {},
+      "verdict": "Wasted",
+      "verdict_reason": "The search returned nothing.",
+      "parent_query_id": null,
+      "mode": "replay",
+      "intent": "See whether Indian shops are hiring programmers, a sign they need quoting help",
+      "intent_source": "inferred",
+      "goal_id": "g_22222222"
+     },
+     {
+      "query_id": "q_e5f6a7b8c9",
+      "agent_id": "buyer-research",
+      "run_id": "run_buyer_1",
+      "step": "find shops in India",
+      "endpoint": "company/search",
+      "request": {
+       "filters": {
+        "op": "and",
+        "conditions": [
+         {
+          "field": "locations.country",
+          "type": "in",
+          "value": [
+           "IND"
+          ]
+         }
+        ]
+       },
+       "limit": 25
+      },
+      "result_count": 25,
+      "credits_est": 0.75,
+      "created_at": 1797660240,
+      "leads": 25,
+      "emails": 0,
+      "actions": {},
+      "outcomes": {},
+      "verdict": "Unused",
+      "verdict_reason": "25 people found, nothing done with them after 24 hours.",
+      "parent_query_id": null,
+      "mode": "replay",
+      "intent": "Find owners of small UK CNC shops to pitch automated quoting",
+      "intent_source": "declared",
+      "goal_id": "g_11111111"
+     }
+    ]
+   },
+   "queries": [
+    {
+     "query_id": "q_d4e5f6a7b8",
+     "agent_id": "buyer-research",
+     "run_id": "run_buyer_1",
+     "step": "hiring CNC programmers",
+     "endpoint": "job/search",
+     "request": {
+      "filters": {
+       "op": "and",
+       "conditions": [
+        {
+         "field": "job_details.title",
+         "type": "(.)",
+         "value": "CNC Programmer"
+        },
+        {
+         "field": "company.locations.country",
+         "type": "in",
+         "value": [
+          "IND"
+         ]
+        }
+       ]
+      },
+      "limit": 25
+     },
+     "result_count": 0,
+     "credits_est": 0,
+     "created_at": 1797660180,
+     "leads": 0,
+     "emails": 0,
+     "actions": {},
+     "outcomes": {},
+     "verdict": "Wasted",
+     "verdict_reason": "The search returned nothing.",
+     "parent_query_id": null,
+     "mode": "replay",
+     "intent": "See whether Indian shops are hiring programmers, a sign they need quoting help",
+     "intent_source": "inferred",
+     "goal_id": "g_22222222"
+    },
+    {
+     "query_id": "q_e5f6a7b8c9",
+     "agent_id": "buyer-research",
+     "run_id": "run_buyer_1",
+     "step": "find shops in India",
+     "endpoint": "company/search",
+     "request": {
+      "filters": {
+       "op": "and",
+       "conditions": [
+        {
+         "field": "locations.country",
+         "type": "in",
+         "value": [
+          "IND"
+         ]
+        }
+       ]
+      },
+      "limit": 25
+     },
+     "result_count": 25,
+     "credits_est": 0.75,
+     "created_at": 1797660240,
+     "leads": 25,
+     "emails": 0,
+     "actions": {},
+     "outcomes": {},
+     "verdict": "Unused",
+     "verdict_reason": "25 people found, nothing done with them after 24 hours.",
+     "parent_query_id": null,
+     "mode": "replay",
+     "intent": "Find owners of small UK CNC shops to pitch automated quoting",
+     "intent_source": "declared",
+     "goal_id": "g_11111111"
+    }
+   ],
+   "runs": [
+    {
+     "run_id": "run_prospector_1",
+     "agent_id": "prospector",
+     "goal": "Find UK CNC shops to contact",
+     "started_at": 1797660000,
+     "status": "done"
+    },
+    {
+     "run_id": "run_writer_1",
+     "agent_id": "writer",
+     "goal": "Email the owners",
+     "started_at": 1797660100,
+     "status": "done"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,72 @@
+# server_patch.py.txt -- apply to server.py when the other agent has released it. Nothing here is applied yet.
+# Needs: agents/live/performance.py copied next to server.py as live_performance.py (or paste my_performance into ledger.py).
+
+# ---- 0. imports / module level (top of server.py, after `import ledger as L`)
+import uuid
+from live_performance import my_performance            # = agents/live/performance.py
+LIVE_DIR = os.path.join(VAR, "live")
+LIVE_RUN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "agents", "live", "run_live.py")
+_live_lock = threading.Lock()
+_live_procs = {}                                         # run_id -> Popen
+LIVE_MAX_CONCURRENT, LIVE_MAX_PER_DAY = 2, 20
+
+def live_start(task):
+    task = (task or "").strip()[:500]
+    if len(task) < 8:
+        return 400, {"error": "task_too_short"}
+    os.makedirs(LIVE_DIR, mode=0o700, exist_ok=True)
+    with _live_lock:
+        for r, p in list(_live_procs.items()):
+            if p.poll() is not None:
+                _live_procs.pop(r)
+        if len(_live_procs) >= LIVE_MAX_CONCURRENT:
+            return 429, {"error": "too_many_live_runs"}
+        day0 = time.time() - (time.time() % 86400)
+        if sum(1 for f in glob.glob(os.path.join(LIVE_DIR, "live_*.jsonl")) if os.path.getmtime(f) >= day0) >= LIVE_MAX_PER_DAY:
+            return 429, {"error": "daily_live_limit"}
+        run_id = "live_" + time.strftime("%Y%m%dT%H%M%S") + "_" + uuid.uuid4().hex[:4]
+        out = os.path.join(LIVE_DIR, run_id + ".jsonl")
+        open(out, "a").close()
+        # run_live.py generates its own run_id for the first event; the file name (run_id here) is what the UI uses
+        _live_procs[run_id] = subprocess.Popen([sys.executable, LIVE_RUN, "--task", task, "--out", out],
+                                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    return 200, {"run_id": run_id}
+
+def live_events(run_id, offset):
+    if not re.fullmatch(r"live_[0-9T]+_[0-9a-f]{4}", run_id or ""):
+        return 404, {"error": "unknown_run"}
+    f = os.path.join(LIVE_DIR, run_id + ".jsonl")
+    if not os.path.exists(f):
+        return 404, {"error": "unknown_run"}
+    lines = open(f).read().splitlines()
+    ev = [json.loads(x) for x in lines[offset:] if x.strip()]
+    p = _live_procs.get(run_id)
+    finished = any(e["kind"] in ("done", "error") for e in ev) or (p is not None and p.poll() is not None)
+    return 200, {"events": ev, "next_offset": len(lines), "finished": finished}
+
+# ---- 1. do_GET auth gate (currently: `not (p in ("/api/goals", "/api/jobs") and self.agent())`)
+#         change the tuple so agent keys can read learned data and their own performance:
+#         not (p in ("/api/goals", "/api/jobs", "/api/learned", "/v1/my/performance") and self.agent())
+
+# ---- 2. do_GET routes (next to `if p == "/api/learned":`)
+        if p == "/v1/my/performance":
+            ag = self.agent()
+            if not ag:
+                return self.send(401, {"error": "invalid_key"})
+            pd = q1("period_days")
+            return self.send(200, my_performance(ag["agent_id"], int(pd) if pd and pd.isdigit() else None, q1("job") or q1("job_id") or None))
+        m = re.fullmatch(r"/api/live/(live_[0-9T]+_[0-9a-f]{4})", p)      # UI session only
+        if m:
+            off = q1("offset")
+            st, body = live_events(m.group(1), int(off) if off and off.isdigit() else 0)
+            return self.send(st, body)
+
+# ---- 3. do_POST route (UI session only; do_POST already requires a cookie for /api/*, verify that for this path)
+        if p == "/api/live":
+            if not self.cookie_ok():
+                return self.send(401, {"error": "login_required"})
+            b = self.json_body()
+            if b is None:
+                return
+            st, body = live_start(b.get("task"))
+            return self.send(st, body)

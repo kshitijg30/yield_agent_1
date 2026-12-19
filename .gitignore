@@ -1,0 +1,14 @@
+# runtime state: database with real lead data, access code, agent keys, sessions
+var/
+*.db
+*.db-shm
+*.db-wal
+# per-agent MCP configs hold live keys; generate with agents/setup_keys.sh
+agents/conf/
+# agent transcripts contain real people's data
+agents/logs/
+__pycache__/
+*.pyc
+.env
+*.key
+*.key.json

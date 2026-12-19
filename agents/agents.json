@@ -1,0 +1,6 @@
+{
+ "sdr-cnc": {"name":"CNC outbound agent","purpose":"Find UK/US CNC machining shops and their owners, draft first outreach emails (never sent)"},
+ "buyer-research": {"name":"Physical-data buyer researcher","purpose":"Find robotics/humanoid/world-model companies that buy real-world training data and their data-partnership contacts"},
+ "market-mapper": {"name":"Market mapper","purpose":"Compare two business types in two countries and report which is more promising"},
+ "handoff-closer": {"name":"Follow-up agent","purpose":"Take over the best leads from the CNC outbound agent and run contact follow-up (simulated sends only)"}
+}

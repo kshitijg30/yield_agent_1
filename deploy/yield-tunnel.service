@@ -1,0 +1,11 @@
+[Unit]
+Description=Yield Cloudflare quick tunnel
+After=network-online.target
+
+[Service]
+ExecStart=%h/.local/bin/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8840
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

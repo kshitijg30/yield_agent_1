@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payoff — search ROI for AI agents</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f26522'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <a class="brand" href="#overview"><span class="mark"></span>Payoff</a>
+    <div class="ws">OrgComputers</div>
+    <nav id="nav">
+      <a href="#overview" data-v="overview"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="4" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="9" width="6" height="8" rx="1.5"/></svg>Overview</a>
+      <a href="#searches" data-v="searches"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5"/><path d="m13 13 4 4"/></svg>Searches</a>
+      <a href="#jobs" data-v="jobs"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="10" rx="2"/><path d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3h3A1.5 1.5 0 0 1 13 4.5V6"/></svg>Jobs</a>
+      <a href="#learned" data-v="learned"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l4-5 3 3 5-7"/><path d="M15 6h2v2"/></svg>Learned</a>
+      <a href="#unassigned" data-v="unassigned"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12v9h-4l-2 3-2-3H4z"/></svg>Inbox <span class="badge" id="ucount"></span></a>
+      <a href="#agents" data-v="agents"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3"/><path d="M4 16c0-3 2.7-5 6-5s6 2 6 5"/></svg>Agents</a>
+      <a href="#live" data-v="live"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l10 6-10 6z"/></svg>Run an agent</a>
+      <a href="#ask" data-v="ask"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12v8H9l-3 3v-3H4z"/></svg>Ask</a>
+      <a href="#connect" data-v="connect"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 4 10l4 4M12 6l4 4-4 4"/></svg>Connect</a>
+    </nav>
+    <div class="sidefoot"><button class="btn sm tourb" id="tourbtn">Take the tour</button> <span class="demo" id="modepill" title="Recorded Crustdata results. No live API calls.">Demo data</span></div>
+  </aside>
+  <main>
+    <header class="top">
+      <button class="menu" id="menu" aria-label="Menu">Menu</button>
+      <div class="crumbs" id="crumbs"></div>
+      <div class="live" style="display:none"><span class="dot"></span>Live</div>
+    </header>
+    <div id="banner"></div>
+    <div id="view" class="view"><p class="muted">Loading…</p></div>
+  </main>
+</div>
+<div class="tip" id="tip"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+{
+ "j1": {
+  "title": "Book automated quoting calls with shop owners",
+  "checkpoints": [
+   {
+    "name": "Owner's work email found",
+    "event_type": "email_found",
+    "trust": "judged",
+    "window_days": 2.0,
+    "proof": "Yield sees a named owner's work email for a manufacturing shop in the recorded search results",
+    "is_success": false
+   },
+   {
+    "name": "Shop added to outreach list",
+    "event_type": "exported",
+    "trust": "verified",
+    "window_days": 3.0,
+    "proof": "the shop and owner contact show up in the outreach tool or CRM",
+    "is_success": false
+   },
+   {
+    "name": "Cold email sent",
+    "event_type": "email_sent",
+    "trust": "verified",
+    "window_days": 5.0,
+    "proof": "the sent folder or outreach tool confirms the send to the owner",
+    "is_success": false
+   },
+   {
+    "name": "Owner replied",
+    "event_type": "replied",
+    "trust": "verified",
+    "window_days": 14.0,
+    "proof": "a reply from the owner lands in the outreach inbox",
+    "is_success": false
+   },
+   {
+    "name": "Discovery call booked",
+    "event_type": "meeting_booked",
+    "trust": "verified",
+    "window_days": 21.0,
+    "proof": "a calendar invite is created with the shop owner for a quoting pitch call",
+    "is_success": true
+   }
+  ]
+ },
+ "j2": {
+  "title": "Robot training data pilot sales",
+  "checkpoints": [
+   {
+    "name": "Buyer contact identified",
+    "event_type": "email_found",
+    "trust": "judged",
+    "window_days": 2.0,
+    "proof": "Yield sees a named robotics or data lead with a work email in the recorded search results",
+    "is_success": false
+   },
+   {
+    "name": "Lead added to outreach list",
+    "event_type": "exported",
+    "trust": "verified",
+    "window_days": 4.0,
+    "proof": "the lead appears in the outreach tool or CRM with the company's robot-data use case",
+    "is_success": false
+   },
+   {
+    "name": "Pilot outreach sent",
+    "event_type": "email_sent",
+    "trust": "verified",
+    "window_days": 7.0,
+    "proof": "the sent folder or outreach tool confirms the email went out to the contact",
+    "is_success": false
+   },
+   {
+    "name": "Buyer replies to outreach",
+    "event_type": "replied",
+    "trust": "verified",
+    "window_days": 14.0,
+    "proof": "a reply from the contact lands in the outreach inbox",
+    "is_success": false
+   },
+   {
+    "name": "Discovery call booked",
+    "event_type": "meeting_booked",
+    "trust": "verified",
+    "window_days": 28.0,
+    "proof": "a calendar invite is created with the buyer for a call about capture needs",
+    "is_success": false
+   },
+   {
+    "name": "Paid pilot capture signed",
+    "event_type": "pilot_signed",
+    "trust": "verified",
+    "window_days": 60.0,
+    "proof": "a countersigned pilot order or invoice from the buyer appears in the contract or billing system",
+    "is_success": true
+   }
+  ]
+ },
+ "j3": {
+  "title": "Cited company research answers",
+  "checkpoints": [
+   {
+    "name": "Company sources retrieved",
+    "event_type": "results_returned",
+    "trust": "judged",
+    "window_days": 0.0,
+    "proof": "Yield sees non-empty search results with source URLs for the company query",
+    "is_success": false
+   },
+   {
+    "name": "Claims tied to sources",
+    "event_type": "cited",
+    "trust": "judged",
+    "window_days": 0.0,
+    "proof": "the answer text links or quotes a specific retrieved source for each key claim",
+    "is_success": false
+   },
+   {
+    "name": "Answer delivered to user",
+    "event_type": "answer_returned",
+    "trust": "verified",
+    "window_days": 0.0,
+    "proof": "the app shows the cited answer in the user's session",
+    "is_success": false
+   },
+   {
+    "name": "Follow-up correction absent",
+    "event_type": "answer_accepted",
+    "trust": "verified",
+    "window_days": 1.0,
+    "proof": "the app records a thumbs-up or no follow-up correction from the user",
+    "is_success": true
+   }
+  ]
+ }
+}
